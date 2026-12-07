@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
+  <defs>
+    <pattern id="fab" width="60" height="60" patternUnits="userSpaceOnUse">
+        <rect width="60" height="60" fill="#c2410c"/>
+        <circle cx="30" cy="30" r="18" fill="#facc15"/>
+        <circle cx="30" cy="30" r="11" fill="#c2410c"/>
+        <circle cx="30" cy="30" r="5" fill="#fff7ed"/>
+        <circle cx="0" cy="0" r="7" fill="#fff7ed"/><circle cx="60" cy="0" r="7" fill="#fff7ed"/>
+        <circle cx="0" cy="60" r="7" fill="#fff7ed"/><circle cx="60" cy="60" r="7" fill="#fff7ed"/>
+      </pattern>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity=".22"/>
+      <stop offset=".35" stop-color="#fff" stop-opacity=".10"/>
+      <stop offset=".65" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".25"/>
+    </linearGradient>
+    <radialGradient id="bg" cx=".5" cy=".4" r=".8">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f6e3c8"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#bg)"/>
+  <ellipse cx="300" cy="712" rx="210" ry="18" fill="#000" opacity=".08"/>
+  <path d="M300 150 L300 112 Q300 88 318 88 Q336 88 336 104" fill="none" stroke="#8b7d6b" stroke-width="6" stroke-linecap="round"/><path d="M214 152 L266 138 Q300 176 334 138 L386 152 L442 202 L408 240 L382 218 L382 314 L218 314 L218 218 L192 240 L158 202 Z" fill="url(#fab)"/><path d="M214 152 L266 138 Q300 176 334 138 L386 152 L442 202 L408 240 L382 218 L382 314 L218 314 L218 218 L192 240 L158 202 Z" fill="url(#shade)"/><path d="M214 152 L266 138 Q300 176 334 138 L386 152 L442 202 L408 240 L382 218 L382 314 L218 314 L218 218 L192 240 L158 202 Z" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2" stroke-linejoin="round"/><path d="M222 344 L378 344 L414 690 L186 690 Z" fill="url(#fab)"/><path d="M222 344 L378 344 L414 690 L186 690 Z" fill="url(#shade)"/><path d="M222 344 L378 344 L414 690 L186 690 Z" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2" stroke-linejoin="round"/><path d="M222 344 L378 344 L378 366 L222 366 Z" fill="#7c2d12" opacity=".6"/>
+</svg>

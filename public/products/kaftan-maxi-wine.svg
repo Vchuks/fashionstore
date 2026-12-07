@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
+  <defs>
+    <pattern id="fab" width="48" height="48" patternUnits="userSpaceOnUse">
+        <rect width="48" height="48" fill="#7f1d1d"/>
+        <path d="M24 8 Q32 24 24 40 Q16 24 24 8 Z" fill="#fecaca" opacity=".35"/>
+        <path d="M8 24 Q24 32 40 24 Q24 16 8 24 Z" fill="#fecaca" opacity=".25"/>
+      </pattern>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity=".22"/>
+      <stop offset=".35" stop-color="#fff" stop-opacity=".10"/>
+      <stop offset=".65" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".25"/>
+    </linearGradient>
+    <radialGradient id="bg" cx=".5" cy=".4" r=".8">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f3dede"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#bg)"/>
+  <ellipse cx="300" cy="712" rx="210" ry="18" fill="#000" opacity=".08"/>
+  <path d="M300 150 L300 112 Q300 88 318 88 Q336 88 336 104" fill="none" stroke="#8b7d6b" stroke-width="6" stroke-linecap="round"/><path d="M254 146 Q300 178 346 146 L520 246 L498 340 L388 306 L420 696 L180 696 L212 306 L102 340 L80 246 Z" fill="url(#fab)"/><path d="M254 146 Q300 178 346 146 L520 246 L498 340 L388 306 L420 696 L180 696 L212 306 L102 340 L80 246 Z" fill="url(#shade)"/><path d="M254 146 Q300 178 346 146 L520 246 L498 340 L388 306 L420 696 L180 696 L212 306 L102 340 L80 246 Z" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2" stroke-linejoin="round"/><path d="M262 150 L300 250 L338 150" fill="none" stroke="#fbbf24" stroke-width="7" stroke-linejoin="round"/>
+       <path d="M300 250 L300 420" stroke="#fbbf24" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+       <path d="M102 340 L80 246 M498 340 L520 246" stroke="#fbbf24" stroke-width="5"/>
+</svg>
