@@ -20,7 +20,7 @@ export default function OrderSuccessPage() {
     return (
       <div className="mx-auto max-w-3xl px-4 py-24 text-center">
         <h1 className="font-serif text-2xl font-semibold sm:text-3xl">Thank you!</h1>
-        <p className="mt-3 text-stone-600">We couldn&apos;t find your order details on this device, but we&apos;ll be in touch.</p>
+        <p className="mt-3 text-stone-600">We couldn&apos;t find your order details, but we&apos;ll be in touch.</p>
         <Link href="/shop" className="mt-8 inline-block rounded-full bg-stone-900 px-6 py-3 font-semibold text-white">
           Back to the shop
         </Link>
