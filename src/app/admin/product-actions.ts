@@ -3,7 +3,7 @@
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/server/auth";
-import { PRODUCTS_TAG, readProduct, readProducts, removeProduct, upsertProduct } from "@/lib/server/products-db";
+import { PRODUCTS_TAG, productsEditable, readProduct, readProducts, removeProduct, upsertProduct } from "@/lib/server/products-db";
 import { savePhoto } from "@/lib/server/media-store";
 import { categories } from "@/config/store";
 import { isSafeImageFilter, type Product, type ProductColor } from "@/data/products";
@@ -46,6 +46,7 @@ const isFile = (v: FormDataEntryValue | null): v is File => typeof v === "object
 export async function saveProductAction(prev: ProductFormState, fd: FormData): Promise<ProductFormState> {
   await requireAdmin();
   const attempt = prev.attempt + 1;
+  if (!productsEditable) return { error: "Products come from the Fake Store API, so they can't be edited here.", attempt };
   const originalSlug = text(fd, "originalSlug") || undefined;
 
   // Colour rows arrive as parallel lists, one entry per row.
@@ -158,6 +159,7 @@ export async function saveProductAction(prev: ProductFormState, fd: FormData): P
 
 export async function toggleHiddenAction(fd: FormData) {
   await requireAdmin();
+  if (!productsEditable) return;
   const product = await readProduct(text(fd, "slug"));
   if (!product) return;
   await upsertProduct({ ...product, hidden: !product.hidden || undefined }, product.slug);
@@ -166,6 +168,7 @@ export async function toggleHiddenAction(fd: FormData) {
 
 export async function deleteProductAction(fd: FormData) {
   await requireAdmin();
+  if (!productsEditable) redirect("/admin/products");
   const product = await readProduct(text(fd, "slug"));
   if (product) {
     await removeProduct(product.slug);

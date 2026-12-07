@@ -2,7 +2,8 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/server/auth";
-import { readProduct } from "@/lib/server/products-db";
+import { productsEditable, readProduct } from "@/lib/server/products-db";
+import { ApiSourceNotice } from "@/components/admin/ApiSourceNotice";
 import { ProductForm } from "@/components/admin/ProductForm";
 
 type Props = PageProps<"/admin/products/[slug]">;
@@ -34,6 +35,9 @@ async function EditProduct({ params }: { params: Props["params"] }) {
         )}
       </div>
       <h1 className="font-serif text-2xl font-semibold sm:text-3xl">Edit {p.name}</h1>
+      {!productsEditable ? (
+        <ApiSourceNotice />
+      ) : (
       <ProductForm
         originalSlug={p.slug}
         initial={{
@@ -50,6 +54,7 @@ async function EditProduct({ params }: { params: Props["params"] }) {
           colors: p.colors?.map((c) => ({ id: c.id, name: c.name, swatch: c.swatch, image: c.image, imageFilter: c.imageFilter })) ?? [],
         }}
       />
+      )}
     </div>
   );
 }

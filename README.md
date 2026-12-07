@@ -37,11 +37,12 @@ Open http://localhost:3000.
    `demoNotice` to `""` to hide the demo banner.
 2. **Products**: either add them in the admin at `/admin/products`, or edit the starting
    catalogue in `src/data/products.ts` (used until the first save in the admin).
-   For a quick demo with real product photos, run `npm run import:fakestore`: it replaces the
-   products with 10 items from the free Fake Store API (photos load from fakestoreapi.com),
-   each with three colour options made by recolouring its one photo. For real clients, upload a
-   photo per colour in the admin instead; a new photo replaces the recolouring.
-   Restart `npm run dev` afterwards. Delete `.data/products.json` to go back to the original catalogue.
+   **Demo products:** while `productSource` in `src/config/store.ts` is `"fakestore"`, the shop
+   loads 10 products live from the free Fake Store API (https://fakestoreapi.com): clothing,
+   a backpack and a ring, with naira prices and three colour options each (made by recolouring
+   the one photo). Nothing is stored locally, and the admin shows them read-only. If the API
+   can't be reached, the starting catalogue is shown instead. **For a real client, set
+   `productSource: "local"`** so the owner can manage their own products (with a real photo per colour).
 3. **Photos**: put product photos in `public/products/` and set `image: "/products/your-photo.jpg"`
    on each product. Products without a photo show a coloured placeholder.
    **Colours:** a product can list `colors`, each with its own photo (by default

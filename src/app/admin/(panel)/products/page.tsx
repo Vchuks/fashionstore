@@ -1,12 +1,13 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/server/auth";
-import { readProducts } from "@/lib/server/products-db";
+import { productsEditable, readProducts } from "@/lib/server/products-db";
 import { withDefaultImage } from "@/data/products";
 import { categories } from "@/config/store";
 import { formatNaira } from "@/lib/format";
 import { ProductImage } from "@/components/ProductImage";
 import { toggleHiddenAction } from "../../product-actions";
+import { ApiSourceNotice } from "@/components/admin/ApiSourceNotice";
 
 export default function AdminProductsPage({ searchParams }: PageProps<"/admin/products">) {
   return (
@@ -34,10 +35,14 @@ async function ProductList({ searchParams }: { searchParams: PageProps<"/admin/p
             {outOfStock > 0 && <span className="text-red-700"> · {outOfStock} out of stock</span>}
           </p>
         </div>
-        <Link href="/admin/products/new" className="rounded-full bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-stone-700">
-          + Add product
-        </Link>
+        {productsEditable && (
+          <Link href="/admin/products/new" className="rounded-full bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-stone-700">
+            + Add product
+          </Link>
+        )}
       </div>
+
+      {!productsEditable && <ApiSourceNotice />}
 
       {saved && (
         <p role="status" className="rounded-xl bg-green-50 px-4 py-3 text-sm text-green-800">
@@ -56,11 +61,14 @@ async function ProductList({ searchParams }: { searchParams: PageProps<"/admin/p
         <ul className="divide-y divide-stone-100 rounded-2xl bg-white">
           {products.map((p) => (
             <li key={p.slug} className={`flex items-center gap-3 p-3 sm:gap-4 sm:p-4 ${p.hidden ? "opacity-60" : ""}`}>
-              <Link href={`/admin/products/${p.slug}`} className="h-20 w-16 shrink-0 overflow-hidden rounded-xl bg-stone-100">
+              <Link
+                href={productsEditable ? `/admin/products/${p.slug}` : `/product/${p.slug}`}
+                className="h-20 w-16 shrink-0 overflow-hidden rounded-xl bg-stone-100"
+              >
                 <ProductImage name={p.name} image={p.image} palette={p.palette} />
               </Link>
               <div className="min-w-0 flex-1">
-                <Link href={`/admin/products/${p.slug}`} className="font-medium hover:underline">
+                <Link href={productsEditable ? `/admin/products/${p.slug}` : `/product/${p.slug}`} className="font-medium hover:underline">
                   {p.name}
                 </Link>
                 <p className="text-sm text-stone-600">
@@ -81,6 +89,7 @@ async function ProductList({ searchParams }: { searchParams: PageProps<"/admin/p
                   {p.sizes && <span className="text-stone-500">{p.sizes.join(" · ")}</span>}
                 </div>
               </div>
+              {productsEditable && (
               <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
                 <form action={toggleHiddenAction}>
                   <input type="hidden" name="slug" value={p.slug} />
@@ -92,6 +101,7 @@ async function ProductList({ searchParams }: { searchParams: PageProps<"/admin/p
                   Edit
                 </Link>
               </div>
+              )}
             </li>
           ))}
         </ul>

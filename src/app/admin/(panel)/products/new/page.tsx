@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/server/auth";
 import { ProductForm } from "@/components/admin/ProductForm";
+import { productsEditable } from "@/lib/server/products-db";
+import { ApiSourceNotice } from "@/components/admin/ApiSourceNotice";
 
 export default function NewProductPage() {
   return (
@@ -19,6 +21,9 @@ async function NewProduct() {
         ← All products
       </Link>
       <h1 className="font-serif text-2xl font-semibold sm:text-3xl">Add product</h1>
+      {!productsEditable ? (
+        <ApiSourceNotice />
+      ) : (
       <ProductForm
         initial={{
           name: "",
@@ -33,6 +38,7 @@ async function NewProduct() {
           colors: [],
         }}
       />
+      )}
     </div>
   );
 }

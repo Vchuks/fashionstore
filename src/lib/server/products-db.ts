@@ -6,14 +6,23 @@
 // kept in memory only. For a real client, use a database (Supabase/MongoDB) and an image
 // host (Cloudinary, Supabase Storage); only this file and media-store.ts need to change.
 //
-// `npm run import:fakestore` fills .data/products.json with 10 sample products from the
-// Fake Store API (restart the dev server afterwards: shop pages cache the product list,
-// and only saves made through the admin refresh that cache automatically).
+// When `productSource` in src/config/store.ts is "fakestore", products come live from the
+// Fake Store API instead (see fakestore.ts) and can't be edited in the admin.
 
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { cacheTag } from "next/cache";
 import { seedProducts, withDefaultImage, type Product } from "@/data/products";
+import { store } from "@/config/store";
+import { fetchFakeStoreProducts } from "./fakestore";
+
+// False when products come from the Fake Store API: the admin shows them read-only.
+export const productsEditable = store.productSource === "local";
+
+// The API products, or the starting catalogue if the API can't be reached.
+async function apiProducts() {
+  return (await fetchFakeStoreProducts()) ?? seedProducts;
+}
 
 export const PRODUCTS_TAG = "products";
 const FILE = path.join(process.cwd(), ".data", "products.json");
@@ -54,6 +63,11 @@ async function writeAll(list: Product[]) {
 // ── Reads for the shop (cached; refreshed the moment the admin saves) ──
 
 export async function getProducts(): Promise<Product[]> {
+  if (!productsEditable) return (await apiProducts()).map(withDefaultImage);
+  return getLocalProducts();
+}
+
+async function getLocalProducts(): Promise<Product[]> {
   "use cache";
   cacheTag(PRODUCTS_TAG);
   return (await readAll()).map(withDefaultImage);
@@ -70,16 +84,17 @@ export async function findVisibleProduct(slug: string) {
 // ── Reads for checkout and the admin (always fresh, exactly as saved) ──
 
 export async function readProducts(): Promise<Product[]> {
-  return readAll();
+  return productsEditable ? readAll() : apiProducts();
 }
 
 export async function readProduct(slug: string) {
-  return (await readAll()).find((p) => p.slug === slug);
+  return (await readProducts()).find((p) => p.slug === slug);
 }
 
 // ── Writes ──
 
 export function upsertProduct(product: Product, originalSlug?: string) {
+  if (!productsEditable) throw new Error("Products come from the Fake Store API and can't be edited.");
   return withLock(async () => {
     const list = await readAll();
     const key = originalSlug ?? product.slug;
@@ -90,6 +105,7 @@ export function upsertProduct(product: Product, originalSlug?: string) {
 }
 
 export function removeProduct(slug: string) {
+  if (!productsEditable) throw new Error("Products come from the Fake Store API and can't be edited.");
   return withLock(async () => {
     const list = await readAll();
     await writeAll(list.filter((p) => p.slug !== slug));

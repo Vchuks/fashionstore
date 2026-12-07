@@ -28,6 +28,13 @@ export const store = {
   currency: "NGN",
   copyrightYear: 2026,
 
+  // Where the products come from:
+  // "fakestore" loads them live from the free Fake Store API (https://fakestoreapi.com), good
+  //   for a demo when you don't have a client's products yet. Read-only in the admin.
+  // "local" uses the products the owner manages in /admin/products (starting from
+  //   src/data/products.ts). Use this for a real client.
+  productSource: "fakestore" as "fakestore" | "local",
+
   // Orders at or above this amount get free delivery. Set to 0 to turn off.
   freeDeliveryThreshold: 150000,
 
