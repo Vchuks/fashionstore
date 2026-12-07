@@ -32,7 +32,7 @@ async function ProductContent({ params }: { params: PageProps<"/product/[slug]">
   const product = await findVisibleProduct(slug);
   if (!product) notFound();
   const products = await getVisibleProducts();
-
+  
   const category = categories.find((c) => c.id === product.category);
   const related = products.filter((p) => p.category === product.category && p.slug !== product.slug).slice(0, 4);
   const onSale = product.compareAtPrice && product.compareAtPrice > product.price;

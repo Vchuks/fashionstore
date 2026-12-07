@@ -16,11 +16,11 @@ export default async function Home() {
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:py-16 md:grid-cols-2 md:gap-10 md:py-24">
         <div>
           <p className="text-sm font-semibold uppercase tracking-widest text-amber-700">New season collection</p>
-          <h1 className="mt-4 font-serif text-3xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="mt-4 font-serif text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-6xl">
             {store.tagline}
           </h1>
           <p className="mt-4 max-w-lg text-base text-stone-600 sm:mt-6 sm:text-lg">{store.description}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap justify-center md:justify-start gap-3">
             <Link href="/shop" className="rounded-full bg-stone-900 px-6 py-3 font-semibold text-white hover:bg-stone-700">
               Shop the collection
             </Link>
@@ -35,7 +35,7 @@ export default async function Home() {
           </div>
         </div>
         {hero && (
-        <Link href={`/product/${hero.slug}`} className="relative mx-auto block aspect-[4/5] w-full max-w-[16rem] overflow-hidden rounded-3xl sm:max-w-xs md:max-w-sm">
+        <Link href={`/product/${hero.slug}`} className="relative mx-auto block aspect-4/5 w-full max-w-[16rem] overflow-hidden rounded-3xl sm:max-w-xs md:max-w-sm">
           <ProductImage name={hero.name} image={hero.image} palette={hero.palette} />
           <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/95 p-4">
             <p className="text-sm text-stone-500">Featured</p>
@@ -86,7 +86,7 @@ export default async function Home() {
               <Link
                 key={c.id}
                 href={`/shop?category=${c.id}`}
-                className="group relative block aspect-[4/3] overflow-hidden rounded-2xl"
+                className="group relative block aspect-4/3 overflow-hidden rounded-2xl"
               >
                 <ProductImage
                   name={c.name}
@@ -94,7 +94,7 @@ export default async function Home() {
                   palette={sample.palette}
                   className="transition-transform duration-500 group-hover:scale-105"
                 />
-                <span className="absolute bottom-4 left-4 rounded-full bg-white px-4 py-2 font-semibold">{c.name}</span>
+                <span className="absolute bottom-4 left-4 rounded-full shadow bg-white px-4 py-2 font-semibold">{c.name}</span>
               </Link>
             );
           })}

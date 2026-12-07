@@ -15,7 +15,7 @@ export function ProductDetail({ product, info, extra }: { product: Product; info
   return (
     <div className="mt-4 grid gap-6 sm:mt-6 md:grid-cols-2 md:gap-10">
       {/* On phones the image is capped so the title and price stay close to the top */}
-      <div className="mx-auto aspect-[4/5] w-full max-w-[16rem] overflow-hidden rounded-3xl sm:max-w-xs md:mr-0 md:max-w-sm">
+      <div className="mx-auto aspect-4/5 w-full max-w-[16rem] overflow-hidden rounded-3xl sm:max-w-xs md:mr-0 md:max-w-sm">
         <ProductImage name={product.name} image={image} palette={product.palette} filter={color?.imageFilter} />
       </div>
 
